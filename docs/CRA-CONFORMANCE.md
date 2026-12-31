@@ -38,7 +38,7 @@ machine-readable SBOM (below).
 | Secure default distribution of updates | ✅ **built** | Signed A/B self-update: the loader owns the boot-attempt counter and rolls back; **Ed25519 verify-before-activate** refuses a tampered image. |
 | Publicise a contact for reporting | ✅ | `info@euro-os.eu` + GitHub Security Advisories. |
 | No known exploitable vulnerabilities at release | 🟡 **process, not yet gated** | Internal code audits (`docs/CODE-AUDIT-2026-06-10.md`, `-06-14.md`); adding fuzzing + dependency-advisory scanning to CI is tracked (3G-4). |
-| Regular security testing | 🟡 **partial** | 832 host tests + boot self-tests + load/fault-injection harness; automated fuzzing/sanitizers pending (3G-4). |
+| Regular security testing | 🟡 **partial** | Host tests (count: [`STATUS.md`](../STATUS.md)) + boot self-tests + load/fault-injection harness; automated fuzzing/sanitizers pending (3G-4). |
 
 ## Annex I, Part I — essential cybersecurity requirements (secure by design)
 

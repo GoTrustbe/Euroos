@@ -2,7 +2,9 @@
 
 *A sovereign, security-first operating system for Europe — built from scratch in Rust (`no_std`, x86-64 UEFI). No Linux or BSD underneath. Sovereignty is an architectural property, baked into every syscall, every binary verification, and every network call.*
 
-Last updated: 2026-09-22 · **1010 host tests green** · current release **2026.09.22** (channel `20260922`) · 78+ host-tested library crates · boots to desktop in ~1.5–2 s (on KVM/HVF/WHPX).
+**1260 host tests green**, 1 ignored (`cargo test` at `e5c31e5`, measured 2026-12-31).
+
+Last updated: 2026-09-22 · current release **2026.09.22** (channel `20260922`) · 78+ host-tested library crates · boots to desktop in ~1.5–2 s (on KVM/HVF/WHPX).
 
 > **Four userspace drivers in one kernel (2026-11-02):** the e1000 NIC driver (`e1000d`, the default), the NVMe data-disk driver (`nvmed`, opt-in), the Broadcom BCM5720 driver (`bcm5720d`) and the MegaRAID driver (`megaraidd`) were built on separate branches and are now merged. They had taken the same interrupt vector, the same EuroIPC ports and the same notification slot; the kernel now hands out interrupt vectors from one pool (one owner per vector, a second claim is refused, a restarted driver keeps its vector), gives each driver its own ports, slot and process ids (checked when the kernel is built), and serves every driver's system calls through one entry that knows the driver from its device grant. Proven: the full self-test boot under QEMU with one and four cores, with and without an IOMMU, gives the same results as before the merge; e1000d, nvmed and megaraidd run side by side in one QEMU boot; and on a Dell R630, with the real BCM5720 passed into a EuroOS VM, all four drivers run in one boot on four different vectors. Honest limits: nvmed and megaraidd still speak two different block interfaces (data in the messages versus data in shared DMA slots); bcm5720d still has no route to the network stack; no interrupt remapping. Proof: [`docs/proof/integrate-drivers-2026-11-02/`](docs/proof/integrate-drivers-2026-11-02/README.md).
 >
@@ -131,7 +133,7 @@ Last updated: 2026-09-22 · **1010 host tests green** · current release **2026.
 - **EuroUpdate** — atomic **A/B system slots** with automatic rollback: a staged update is tried a bounded number of boots and, if it never confirms good, the next boot rolls back to the last-known-good slot — a failed update can't brick the machine. `euroupdate apply` verifies the image's **Ed25519 signature** before staging; `status`/`rollback` round it out. (The slot state machine is host-tested; the bootloader's per-slot image selection is the remaining integration.)
 
 ### 1.8 Test coverage
-793 host tests (run on the host, no VM). The original network/storage/display core accounts for 188 of them — **eurofs 65 · euronet 51 · eurotls 43 · euromm 13 · euroupdate 5 · eurosandbox 4 · eurodisplay 12 · eurowasm 8 · eurowl 7 · euroaudio 9 · europrint 5 · eurousb 6 · euroacpi 6** — and the remaining ~605 are spread across the later crates (euroid, euroagent, euroidm, eurocoreutils, the foreign-filesystem drivers eurofat/euroexfat/euroext/eurosmb/euronfs, eurolock, and the EuroSuite/EuroApps cores). Plus a tier-2 kernel UEFI build + QEMU boot + screenshot (the kernel `sock_poll`/VFS-on-NVMe paths are boot-self-test verified, not host-tested). Clippy clean.
+The current host-test count is at the top of this file. The host tests (run on the host, no VM) cover the original network/storage/display core — **eurofs · euronet · eurotls · euromm · euroupdate · eurosandbox · eurodisplay · eurowasm · eurowl · euroaudio · europrint · eurousb · euroacpi** — and the later crates (euroid, euroagent, euroidm, eurocoreutils, the foreign-filesystem drivers eurofat/euroexfat/euroext/eurosmb, eurolock, and the EuroSuite/EuroApps cores). Plus a tier-2 kernel UEFI build + QEMU boot + screenshot (the kernel `sock_poll`/VFS-on-NVMe paths are boot-self-test verified, not host-tested). Clippy clean.
 
 ---
 
